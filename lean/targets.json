@@ -24,6 +24,30 @@
           "value": "在保持不等式右端固定的条件下，答案确定对所有纠缠破坏信道都成立的 Bloch 平移项二次惩罚的最大系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included. The threshold itself is covered by Theorem 1, and the target quantifies strict increases. A zero Bloch linear part is allowed.",
+        "correspondence": {
+          "conclusion": "In that dimension and basis some entanglement-breaking channel has squared nuclear norm plus B times the squared Euclidean norm of its translation strictly exceeding (d−1)².",
+          "correspondence": "The basis, Holevo form, trace formulas, norms, quantifiers and strict comparison agree. Theorem 1 supplies validity at the threshold and the target expresses failure for every increase.",
+          "definitions": "The question uses the finite Holevo representation of Eq. (1), the normalized traceless Hermitian Bloch basis of §2, and the nuclear and Euclidean norms of Theorem 1.",
+          "hypotheses": "The dimension is at least two, the basis meets the trace normalization, and B is real and strictly larger than the coefficient in Theorem 1.",
+          "reviewer": "site-review-dsTprBPhv4NS2IuXCUGfm45INLHeI9kCNkNEM60GvLM",
+          "scope": "The target adopts the archived dimension-by-dimension reading of §8 question 3. The exact channel region, equality with nonzero translation and intrinsic reformulation are separate questions.",
+          "source_statement": "Eran Kopel, arXiv:2609.27906v1, §8 question 3 on p. 5, asks whether the coefficient d(d−1)/2 in Theorem 1 on p. 2 is optimal."
+        },
+        "dependencies": "The target imports Mathlib for complex matrices, trace, ordering, finite sums and the matrix square root. Kopel’s Theorem 1 supplies the source background.",
+        "domains": "Full d-by-d complex matrices, complex-linear maps on that algebra, real Bloch matrices and vectors, and a real alternative coefficient B.",
+        "evidence": {
+          "audit_sha256": "588fe70309212a860000b553dd3b0a3ea3bb40a83d445687e7e6c85289a03170",
+          "owner_pull_request": 1,
+          "proposal_sha256": "07fb28194781f1bc955e6f5540503545c62c3ba2a1b029452891a4bc1d1b214c"
+        },
+        "nonvacuity": "A normalized basis and finite Holevo channels exist in each admitted dimension, and every real threshold admits larger coefficients.",
+        "preparer": "site-publication-b3ef38226c5798a56fd539ac7a4ca5112781ce1e",
+        "reviewer": "site-review-dsTprBPhv4NS2IuXCUGfm45INLHeI9kCNkNEM60GvLM",
+        "source_sha256": "b980a68e3d09b0602f9c913165ddc62dc70e21926d909982b4f30ecbfdcee4c4",
+        "target_digest": "d3d8faf71a9426f6156b947c1d69fac1e8db94347338fe4225fb62d3c158a338"
+      },
       "source": {
         "authors": [
           "Eran Kopel"
@@ -34,7 +58,7 @@
         "revision": "b3ef38226c5798a56fd539ac7a4ca5112781ce1e",
         "sha256": "b980a68e3d09b0602f9c913165ddc62dc70e21926d909982b4f30ecbfdcee4c4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d3d8faf71a9426f6156b947c1d69fac1e8db94347338fe4225fb62d3c158a338"
     }
   }

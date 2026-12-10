@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 2$, every normalized Bloch basis as specified below and every real $B>d(d-1)/2$, show that there exists an entanglement-breaking channel on $M_d(\\mathbb C)$ whose Bloch data in that basis satisfy",
+      "id": "dimension",
+      "lean_fragment": "  ∀ d : ℕ, 2 ≤ d → ∀ lam : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Bloch basis consists of $d^2-1$ traceless Hermitian matrices $\\lambda_i\\in M_d(\\mathbb C)$ with $\\operatorname{Tr}(\\lambda_i\\lambda_j)=2\\delta_{ij}$. A state has coordinates $\\rho=I/d+\\frac12\\sum_i r_i\\lambda_i$.",
+      "id": "bloch_basis",
+      "lean_fragment": "private def kopelIsBlochBasis (d : ℕ)\n    (lam : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ i, (lam i).IsHermitian) ∧ (∀ i, (lam i).trace = 0) ∧\n    ∀ i j, (lam i * lam j).trace = if i = j then 2 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An entanglement-breaking channel $\\Phi$ is a complex-linear map admitting a finite Holevo representation\n$$\n\\Phi(X)=\\sum_a\\operatorname{Tr}(E_aX)\\sigma_a\\qquad(X\\in M_d(\\mathbb C)),\n$$\nwhere $\\sum_a E_a=I$ and, for every $a$, $E_a\\succeq 0$, $\\sigma_a\\succeq 0$ and $\\operatorname{Tr}(\\sigma_a)=1$.",
+      "id": "holevo_channel",
+      "lean_fragment": "private def kopelIsPOVM {d k : ℕ}\n    (E : Fin k → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ a, (E a).PosSemidef) ∧ ∑ a, E a = 1\n\nprivate def kopelIsEntanglementBreaking {d : ℕ}\n    (Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∃ (k : ℕ) (E σ : Fin k → Matrix (Fin d) (Fin d) ℂ), kopelIsPOVM E ∧\n    (∀ a, (σ a).PosSemidef ∧ (σ a).trace = 1) ∧\n      ∀ X, Φ X = ∑ a, (E a * X).trace • σ a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real matrix $A$ and vector $c$ of the Bloch map $r\\mapsto Ar+c$ have entries\n$$\nA_{ij}=\\tfrac12\\operatorname{Re}\\operatorname{Tr}(\\lambda_i\\Phi(\\lambda_j)),",
+      "id": "linear_bloch_part",
+      "lean_fragment": "private noncomputable def kopelBlochA {d : ℕ}\n    (lam : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ)\n    (Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin (d ^ 2 - 1)) (Fin (d ^ 2 - 1)) ℝ :=\n  fun i j => (1 / 2 : ℝ) * (lam i * Φ (lam j)).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c_i=\\operatorname{Re}\\operatorname{Tr}(\\lambda_i\\Phi(I/d)).",
+      "id": "bloch_translation",
+      "lean_fragment": "private noncomputable def kopelBlochC {d : ℕ}\n    (lam : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ)\n    (Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ) :\n    Fin (d ^ 2 - 1) → ℝ :=\n  fun i => (lam i * Φ ((1 / (d : ℂ)) • (1 : Matrix (Fin d) (Fin d) ℂ))).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\lVert A\\rVert_*$ is the nuclear norm and $\\lVert c\\rVert_2^2=\\sum_i c_i^2$.",
+      "id": "norms",
+      "lean_fragment": "private noncomputable def kopelNuclearNorm {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  open MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $d\\ge 2$, every normalized Bloch basis as specified below and every real $B>d(d-1)/2$, show that there exists an entanglement-breaking channel on $M_d(\\mathbb C)$ whose Bloch data in that basis satisfy\n$$\n\\lVert A\\rVert_*^2+B\\lVert c\\rVert_2^2>(d-1)^2.\n$$",
+      "id": "larger_coefficient_violation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ lam : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ,\n    kopelIsBlochBasis d lam →\n    ∀ B : ℝ, (d : ℝ) * (d - 1) / 2 < B →\n      ∃ Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ,\n        kopelIsEntanglementBreaking Φ ∧\n          ((d : ℝ) - 1) ^ 2 <\n            kopelNuclearNorm (kopelBlochA lam Φ) ^ 2 + B * ∑ i, kopelBlochC lam Φ i ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b3ef38226c5798a56fd539ac7a4ca5112781ce1e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses optimality by requiring a channel that violates the bound for every strictly larger coefficient, in each admitted dimension and normalized basis.",
+      "credit": "Eran Kopel posed question 3 and proved validity at the stated coefficient in Theorem 1. TrureTuring’s fixed result establishes the sharpness claim.",
+      "motivation": "Kopel’s inequality constrains both the linear and translation parts of an entanglement-breaking channel. Question 3 asks for the largest coefficient of the squared translation at the given right-hand side.",
+      "statement": "Kopel's Theorem 1 gives\n$$\n\\lVert A\\rVert_*^2+\\frac{d(d-1)}2\\lVert c\\rVert_2^2\\le (d-1)^2\n$$\nfor the Bloch data $(A,c)$ of every entanglement-breaking channel on $M_d(\\mathbb C)$. Is $d(d-1)/2$ the largest admissible coefficient of $\\lVert c\\rVert_2^2$?\n\nFor every integer $d\\ge 2$, every normalized Bloch basis as specified below and every real $B>d(d-1)/2$, show that there exists an entanglement-breaking channel on $M_d(\\mathbb C)$ whose Bloch data in that basis satisfy\n$$\n\\lVert A\\rVert_*^2+B\\lVert c\\rVert_2^2>(d-1)^2.\n$$",
+      "title": "Optimality of the coefficient in Kopel’s entanglement-breaking norm inequality"
+    },
+    "zh": {
+      "contribution": "冻结命题要求对每个允许的维数、每组规范化 Bloch 基和每个严格更大的系数，在同一基下给出一个使不等式严格失效的纠缠破坏信道。",
+      "credit": "Eran Kopel 在定理 1 中证明原系数可用，并在第 8 节提出第 3 问。TrureTuring 的固定声明证明对每个更大系数都存在严格违例。",
+      "motivation": "Kopel 的不等式同时约束纠缠破坏信道的 Bloch 线性部分和平移部分。第 3 问在右端固定时寻求平方平移项的最大系数。",
+      "statement": "Kopel 的定理 1 表明，$M_d(\\mathbb C)$ 上的每个纠缠破坏信道的 Bloch 数据 $(A,c)$ 满足\n$$\n\\lVert A\\rVert_*^2+\\frac{d(d-1)}2\\lVert c\\rVert_2^2\\le (d-1)^2.\n$$\n其中 $\\lVert c\\rVert_2^2$ 的最大可用系数是否为 $d(d-1)/2$？\n\n证明对每个整数 $d\\ge 2$、每组满足下文规范化条件的 Bloch 基及每个实数 $B>d(d-1)/2$，都存在 $M_d(\\mathbb C)$ 上的纠缠破坏信道，使得其在该基下的 Bloch 数据满足\n$$\n\\lVert A\\rVert_*^2+B\\lVert c\\rVert_2^2>(d-1)^2.\n$$",
+      "title": "Kopel 纠缠破坏信道范数不等式中系数的最优性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081414-CCBF-KopelEntanglementBreakingNormCoefficient",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included. The threshold itself is covered by Theorem 1, and the target quantifies strict increases. A zero Bloch linear part is allowed.",
+    "correspondence": {
+      "conclusion": "In that dimension and basis some entanglement-breaking channel has squared nuclear norm plus B times the squared Euclidean norm of its translation strictly exceeding (d−1)².",
+      "correspondence": "The basis, Holevo form, trace formulas, norms, quantifiers and strict comparison agree. Theorem 1 supplies validity at the threshold and the target expresses failure for every increase.",
+      "definitions": "The question uses the finite Holevo representation of Eq. (1), the normalized traceless Hermitian Bloch basis of §2, and the nuclear and Euclidean norms of Theorem 1.",
+      "hypotheses": "The dimension is at least two, the basis meets the trace normalization, and B is real and strictly larger than the coefficient in Theorem 1.",
+      "reviewer": "site-review-dsTprBPhv4NS2IuXCUGfm45INLHeI9kCNkNEM60GvLM",
+      "scope": "The target adopts the archived dimension-by-dimension reading of §8 question 3. The exact channel region, equality with nonzero translation and intrinsic reformulation are separate questions.",
+      "source_statement": "Eran Kopel, arXiv:2609.27906v1, §8 question 3 on p. 5, asks whether the coefficient d(d−1)/2 in Theorem 1 on p. 2 is optimal."
+    },
+    "dependencies": "The target imports Mathlib for complex matrices, trace, ordering, finite sums and the matrix square root. Kopel’s Theorem 1 supplies the source background.",
+    "domains": "Full d-by-d complex matrices, complex-linear maps on that algebra, real Bloch matrices and vectors, and a real alternative coefficient B.",
+    "nonvacuity": "A normalized basis and finite Holevo channels exist in each admitted dimension, and every real threshold admits larger coefficients.",
+    "preparer": "site-publication-b3ef38226c5798a56fd539ac7a4ca5112781ce1e",
+    "reviewer": "site-review-dsTprBPhv4NS2IuXCUGfm45INLHeI9kCNkNEM60GvLM",
+    "source_sha256": "b980a68e3d09b0602f9c913165ddc62dc70e21926d909982b4f30ecbfdcee4c4",
+    "target_digest": "d3d8faf71a9426f6156b947c1d69fac1e8db94347338fe4225fb62d3c158a338"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eran Kopel"
+    ],
+    "locator": "arXiv:2609.27906v1, §8, open question 3, printed and PDF p. 5.",
+    "path": "README.md",
+    "prior_credit": "Eran Kopel proves admissibility of the stated coefficient in Theorem 1. The TrureTuring declaration D5.S3.Quantum.QuantumChannels.EntanglementBreakingNormCoefficient.result establishes the sharpness claim quantified over all dimensions, admissible bases and larger coefficients at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "b3ef38226c5798a56fd539ac7a4ca5112781ce1e",
+    "sha256": "b980a68e3d09b0602f9c913165ddc62dc70e21926d909982b4f30ecbfdcee4c4"
+  },
+  "source_digest": "b980a68e3d09b0602f9c913165ddc62dc70e21926d909982b4f30ecbfdcee4c4",
+  "sources": {
+    "README.md": {
+      "sha256": "b980a68e3d09b0602f9c913165ddc62dc70e21926d909982b4f30ecbfdcee4c4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\nprivate def kopelIsBlochBasis (d : ℕ)\n    (lam : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ i, (lam i).IsHermitian) ∧ (∀ i, (lam i).trace = 0) ∧\n    ∀ i j, (lam i * lam j).trace = if i = j then 2 else 0\n\nprivate def kopelIsPOVM {d k : ℕ}\n    (E : Fin k → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ a, (E a).PosSemidef) ∧ ∑ a, E a = 1\n\nprivate def kopelIsEntanglementBreaking {d : ℕ}\n    (Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∃ (k : ℕ) (E σ : Fin k → Matrix (Fin d) (Fin d) ℂ), kopelIsPOVM E ∧\n    (∀ a, (σ a).PosSemidef ∧ (σ a).trace = 1) ∧\n      ∀ X, Φ X = ∑ a, (E a * X).trace • σ a\n\nprivate noncomputable def kopelBlochA {d : ℕ}\n    (lam : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ)\n    (Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin (d ^ 2 - 1)) (Fin (d ^ 2 - 1)) ℝ :=\n  fun i j => (1 / 2 : ℝ) * (lam i * Φ (lam j)).trace.re\n\nprivate noncomputable def kopelBlochC {d : ℕ}\n    (lam : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ)\n    (Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ) :\n    Fin (d ^ 2 - 1) → ℝ :=\n  fun i => (lam i * Φ ((1 / (d : ℂ)) • (1 : Matrix (Fin d) (Fin d) ℂ))).trace.re\n\nprivate noncomputable def kopelNuclearNorm {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  open MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ lam : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ,\n    kopelIsBlochBasis d lam →\n    ∀ B : ℝ, (d : ℝ) * (d - 1) / 2 < B →\n      ∃ Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ,\n        kopelIsEntanglementBreaking Φ ∧\n          ((d : ℝ) - 1) ^ 2 <\n            kopelNuclearNorm (kopelBlochA lam Φ) ^ 2 + B * ∑ i, kopelBlochC lam Φ i ^ 2\n",
+    "state": "preparing",
+    "target_digest": "d3d8faf71a9426f6156b947c1d69fac1e8db94347338fe4225fb62d3c158a338"
+  },
+  "target_id": "proposition"
+}
