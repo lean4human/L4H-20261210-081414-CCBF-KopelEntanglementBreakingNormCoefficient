@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-081414-CCBF-KopelEntanglementBreakingNormCoefficient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Kopel's Theorem 1 gives\n$$\n\\lVert A\\rVert_*^2+\\frac{d(d-1)}2\\lVert c\\rVert_2^2\\le (d-1)^2\n$$\nfor the Bloch data $(A,c)$ of every entanglement-breaking channel on $M_d(\\mathbb C)$. Is $d(d-1)/2$ the largest admissible coefficient of $\\lVert c\\rVert_2^2$?\n\nFor every integer $d\\ge 2$, every normalized Bloch basis as specified below and every real $B>d(d-1)/2$, show that there exists an entanglement-breaking channel on $M_d(\\mathbb C)$ whose Bloch data in that basis satisfy\n$$\n\\lVert A\\rVert_*^2+B\\lVert c\\rVert_2^2>(d-1)^2.\n$$",
+          "title": "Optimality of the coefficient in Kopel’s entanglement-breaking norm inequality",
+          "value": "The answer determines the strongest quadratic penalty on the Bloch translation that holds for all entanglement-breaking channels at the fixed right-hand side."
+        },
+        "zh": {
+          "statement": "Kopel 的定理 1 表明，$M_d(\\mathbb C)$ 上的每个纠缠破坏信道的 Bloch 数据 $(A,c)$ 满足\n$$\n\\lVert A\\rVert_*^2+\\frac{d(d-1)}2\\lVert c\\rVert_2^2\\le (d-1)^2.\n$$\n其中 $\\lVert c\\rVert_2^2$ 的最大可用系数是否为 $d(d-1)/2$？\n\n证明对每个整数 $d\\ge 2$、每组满足下文规范化条件的 Bloch 基及每个实数 $B>d(d-1)/2$，都存在 $M_d(\\mathbb C)$ 上的纠缠破坏信道，使得其在该基下的 Bloch 数据满足\n$$\n\\lVert A\\rVert_*^2+B\\lVert c\\rVert_2^2>(d-1)^2.\n$$",
+          "title": "Kopel 纠缠破坏信道范数不等式中系数的最优性",
+          "value": "在保持不等式右端固定的条件下，答案确定对所有纠缠破坏信道都成立的 Bloch 平移项二次惩罚的最大系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eran Kopel"
+        ],
+        "locator": "arXiv:2609.27906v1, §8, open question 3, printed and PDF p. 5.",
+        "path": "README.md",
+        "prior_credit": "Eran Kopel proves admissibility of the stated coefficient in Theorem 1. The TrureTuring declaration D5.S3.Quantum.QuantumChannels.EntanglementBreakingNormCoefficient.result establishes the sharpness claim quantified over all dimensions, admissible bases and larger coefficients at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "b3ef38226c5798a56fd539ac7a4ca5112781ce1e",
+        "sha256": "b980a68e3d09b0602f9c913165ddc62dc70e21926d909982b4f30ecbfdcee4c4"
+      },
+      "state": "preparing",
+      "target_digest": "d3d8faf71a9426f6156b947c1d69fac1e8db94347338fe4225fb62d3c158a338"
+    }
+  }
 }
