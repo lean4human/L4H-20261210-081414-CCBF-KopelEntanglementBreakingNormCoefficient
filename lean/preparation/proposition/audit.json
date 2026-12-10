@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d = 2 there are three Bloch coordinates. Dimensions zero and one are outside the frozen range.",
+      "clause": "dimension",
+      "conclusion": "For each admitted dimension the channel witness acts on that same full complex matrix algebra.",
+      "definitions": "Fin d indexes both matrix axes and Fin (d²−1) indexes the family of generators.",
+      "dependencies": "The chosen d determines the matrix sizes of the channel input and output and the dimension of the Bloch data.",
+      "hypotheses": "The explicit lower bound gives the allowed nontrivial integer dimensions appearing in the manuscript.",
+      "nonvacuity": "The qubit dimension is admitted, and the full traceless Hermitian space in each admitted dimension has a normalized basis.",
+      "quantifiers": "The statement ranges over all natural d with 2 ≤ d, then over all indexed families in that fixed dimension.",
+      "scope_and_credit": "Kopel states Theorem 1 in general dimension and explicitly includes the qubit case. The fixed sharpness reading ranges over d ≥ 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 the Pauli matrices are an admitted family. Equal and unequal indices give the two branches of the normalization.",
+      "clause": "bloch_basis",
+      "conclusion": "The witness’s linear and translation coordinates are both evaluated using the same arbitrary normalized basis.",
+      "definitions": "The basis consists of d²−1 traceless Hermitian complex matrices with trace pairing equal to twice the Kronecker delta.",
+      "dependencies": "The normalized trace pairing extracts each coordinate from the state expansion and fixes the factors in the definitions of A and c.",
+      "hypotheses": "The pairing implies an orthogonal family of full size in the real space of traceless Hermitian matrices.",
+      "nonvacuity": "Scaling any orthonormal basis of the traceless Hermitian real space by √2 yields a family satisfying the predicate.",
+      "quantifiers": "The statement tests every indexed family. It requires Hermiticity and trace zero for each generator and the trace identity for every pair.",
+      "scope_and_credit": "Kopel §2 fixes an arbitrary normalized basis. The frozen claim makes that choice universal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-outcome POVM is allowed. The sum for zero outcomes cannot equal the identity on the admitted nonzero matrix spaces.",
+      "clause": "holevo_channel",
+      "conclusion": "The sum of trace-weighted prepared states gives the value of the same channel on every input matrix.",
+      "definitions": "The witness is complex-linear. Effects are positive semidefinite and sum to the identity, while output matrices are positive semidefinite and have trace one.",
+      "dependencies": "The definition uses matrix positivity, trace, finite sums and complex scalar multiplication of the prepared states.",
+      "hypotheses": "The finite Holevo form expresses the entanglement-breaking assumption. Complex linearity extends the source formula from states to their complex span.",
+      "nonvacuity": "A singleton measurement with the identity and a trace-one positive output yields a finite Holevo channel in every admitted dimension.",
+      "quantifiers": "There exist a finite outcome count, effects and states. The conditions on outcomes apply to all indices, and the representation applies to every input matrix.",
+      "scope_and_credit": "Kopel §1 Eq. (1) uses the Holevo characterization with credit to Horodecki, Shor and Ruskai in reference [1].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula defines entries even when the linear part vanishes or is singular.",
+      "clause": "linear_bloch_part",
+      "conclusion": "The resulting real square matrix is the linear part of the affine Bloch map. Its nuclear norm enters the target.",
+      "definitions": "The entry Aᵢⱼ is one half the real trace of λᵢ times Φ(λⱼ), with the input factor 1/2 supplied by the Bloch expansion.",
+      "dependencies": "Applying the Bloch expansion and taking traces yields this coordinate form of the Holevo expression A in Eq. (2).",
+      "hypotheses": "The normalized trace pairing picks out coordinates. The channel preserves Hermiticity on Hermitian inputs, so these paired traces are real.",
+      "nonvacuity": "Every permitted channel and every normalized basis determine the quantity for each pair of indices.",
+      "quantifiers": "The formula defines every entry using an output row i and an input column j from the same finite basis.",
+      "scope_and_credit": "Kopel §2 Eq. (2) writes A in terms of the Holevo data. The frozen target uses its trace-coordinate expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition applies for zero and nonzero shifts, including the zero shift of a unital channel.",
+      "clause": "bloch_translation",
+      "conclusion": "The resulting entries are the translation in r ↦ Ar+c. Their squared sum receives the real coefficient B.",
+      "definitions": "The i-th shift is the real trace of λᵢ times Φ(I/d), with I/d implemented by scaling the identity by a complex scalar.",
+      "dependencies": "The affine constant term in Eq. (2) comes from evaluating at the zero Bloch vector, the input I/d.",
+      "hypotheses": "The dimension is positive, so division by d is defined. Tracelessness makes the identity term disappear from the coordinate trace.",
+      "nonvacuity": "The maximally mixed input exists at every admitted dimension and has a well-defined state output under the Holevo map.",
+      "quantifiers": "The shift is evaluated at each output coordinate after the dimension, basis and channel are chosen.",
+      "scope_and_credit": "Kopel §2 expresses the translation using the Holevo outputs. The frozen target reads those same coordinates by trace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The norm formulas apply also to zero and singular matrices and to zero translation.",
+      "clause": "norms",
+      "conclusion": "The target squares the nuclear norm and sums the squared shift entries, giving the two quantities of Kopel’s bound.",
+      "definitions": "The nuclear norm sums singular values by taking the trace of the positive square root of AᴴA. The squared Euclidean norm is the sum of cᵢ².",
+      "dependencies": "Mathlib provides a matrix square root and trace for the nuclear norm. The translation sum is explicit in the target expression.",
+      "hypotheses": "The Bloch matrix is real and square, and its adjoint product is positive semidefinite.",
+      "nonvacuity": "Both quantities are finite in each admitted dimension and defined even for the zero matrix.",
+      "quantifiers": "The norms are evaluated for every matrix and vector arising from the chosen channel and basis.",
+      "scope_and_credit": "Kopel’s abstract identifies the nuclear norm, and Theorem 1 uses its square and the squared Euclidean norm of c.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict premise excludes equality at the threshold and includes coefficients arbitrarily close to it from above.",
+      "clause": "larger_coefficient_violation",
+      "conclusion": "The witness exceeds the bound strictly in the same basis. This rules out every larger coefficient in each admitted dimension.",
+      "definitions": "The threshold is d(d−1)/2, the right-hand side is (d−1)², and B multiplies the squared Euclidean norm of the translation.",
+      "dependencies": "Kopel’s Theorem 1 provides admissibility and the frozen target provides sharpness, together yielding the maximum.",
+      "hypotheses": "The contextual Theorem 1 supplies validity at the threshold. In the frozen proposition the coefficient must be strictly larger.",
+      "nonvacuity": "Each threshold admits strictly larger real coefficients. By Theorem 1 a strict violation at such a coefficient requires a nonzero translation.",
+      "quantifiers": "For each dimension d ≥ 2, each normalized basis and each real B strictly above the threshold, there exists a channel witness.",
+      "scope_and_credit": "Kopel posed §8 question 3 and proved admissibility. The fixed TrureTuring result proves the sharpness assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "07fb28194781f1bc955e6f5540503545c62c3ba2a1b029452891a4bc1d1b214c",
+  "repository": "lean4human/L4H-20261210-081414-CCBF-KopelEntanglementBreakingNormCoefficient",
+  "reviewer_operation": "site-review-dsTprBPhv4NS2IuXCUGfm45INLHeI9kCNkNEM60GvLM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The operative claim in the frozen manuscript is the strict counterexample statement for §8 question 3. It quantifies over all dimensions at least two, all normalized bases and all strictly larger real coefficients before the existential channel. The finite Holevo conditions, the trace coordinates, the norms and the strict conclusion each have an exact manuscript and Lean anchor. Kopel’s Theorem 1 provides validity at the threshold, so the frozen claim completes optimality. The other three items in §8 are separate questions with their own source coordinates.",
+  "source_digest": "b980a68e3d09b0602f9c913165ddc62dc70e21926d909982b4f30ecbfdcee4c4",
+  "target_id": "proposition"
+}
